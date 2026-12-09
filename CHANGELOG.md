@@ -4,6 +4,10 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versio
 
 ## [Unreleased]
 
+### Added
+
+- `flutter-review` agent: reviews a GitHub PR or GitLab MR (via `gh`/`glab`) against the guide, the project's `CLAUDE.md` and the spec, and posts inline `[BLOCKER]`/`[SUGGESTION]` comments. Generic and read-only: no checkout, commit, push, approval or merge.
+
 ### Changed
 
 - The whole plugin (guide, skills, agents, spec template, README and manifests) is now written in English. Agents reply in the user's language.

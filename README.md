@@ -13,8 +13,9 @@ It works alongside the official [`dart-flutter`](https://github.com/flutter/agen
 | [`flutter-spec`](skills/flutter-spec/SKILL.md) | Skill | Writes the spec for a feature (product + technical design per the guide) from text, a Figma link and the API contract, **talking with you** to close the gaps. Commits the spec to `docs/specs/` on the feature branch. |
 | [`flutter-spec`](agents/flutter-spec.md) | Agent | Same spec, in **non-interactive** mode: for input that is already complete or to chain with `flutter-dev`. Gaps become "Open questions" instead of questions. |
 | [`flutter-dev`](agents/flutter-dev.md) | Agent | Implements features, bugfixes and refactorings following the guide, validates (format, analyze, tests) and makes atomic commits on a feature branch, without pushing. |
+| [`flutter-review`](agents/flutter-review.md) | Agent | Reviews a GitHub Pull Request or GitLab Merge Request against the guide, the project's `CLAUDE.md` and the spec, and posts `[BLOCKER]`/`[SUGGESTION]` comments on it. Read-only: never edits code, approves or merges. |
 
-Upcoming agents: code review and distribution (Firebase App Distribution and stores).
+Upcoming agent: distribution (Firebase App Distribution and stores).
 
 ## Prerequisites
 
@@ -118,6 +119,14 @@ On the same branch as the spec, ask in Claude Code:
 
 The agent reads the project's `CLAUDE.md`, the guide documents the task requires and the corresponding official skills. Then it plans, creates the branch, implements in validated slices and delivers a report with commits, migrations and what was not verified.
 
+### 3. Review
+
+With the PR/MR open, ask in Claude Code:
+
+> use flutter-review to review this PR <link>
+
+The agent detects the platform (GitHub with `gh`, GitLab with `glab`; the CLI must be installed and authenticated), reads the diff, the project's `CLAUDE.md`, the guide documents the change touches and the spec (if there is one in `docs/specs/`). It posts inline comments starting with `🤖 Review:` and marked `[BLOCKER]` or `[SUGGESTION]`, then reports the verdict. With no blockers it posts a final "Review OK" comment. It never edits code, checks out, approves or merges.
+
 ## Update
 
 ```bash
@@ -144,6 +153,7 @@ claude plugin update flutter-agents@flutter-agents
   marketplace.json     # this repo is also the marketplace
 agents/
   flutter-dev.md
+  flutter-review.md    # PR/MR review, read-only
   flutter-spec.md      # spec in non-interactive mode
 skills/
   flutter-guidelines/
